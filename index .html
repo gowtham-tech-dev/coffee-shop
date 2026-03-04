@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>brew lab · interactive coffee</title>
+  <!-- Bootstrap 5 + icons + minimal theme -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Google Font: clean & expressive -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+  <style>
+    * { transition: background-color 0.2s, border-color 0.2s, transform 0.2s; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #fcf8f3;
+      color: #2e241e;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3 {
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .accent-italic {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #b47c5e;
+    }
+    /* modern coffee palette */
+    .bg-cream { background-color: #f5ede3; }
+    .bg-espresso { background-color: #3a2c24; color: #f0e3d8; }
+    .text-espresso { color: #3a2c24; }
+    .btn-coffee {
+      background-color: #6b4f3a;
+      border: none;
+      color: white;
+      border-radius: 40px;
+      padding: 0.6rem 2rem;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(100, 70, 40, 0.15);
+    }
+    .btn-coffee:hover {
+      background-color: #8b6245;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(80, 50, 30, 0.25);
+    }
+    .card {
+      border: none;
+      border-radius: 28px;
+      background: rgba(255, 250, 245, 0.75);
+      backdrop-filter: blur(3px);
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+      transition: all 0.25s;
+    }
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 25px 35px -14px #aa7a5a60;
+    }
+    /* carousel customization */
+    .carousel-item img {
+      object-fit: cover;
+      height: 500px;
+      filter: brightness(0.88) saturate(1.1);
+      border-radius: 0 0 40px 40px;
+    }
+    .carousel-control-prev-icon, .carousel-control-next-icon {
+      background-color: #5f4a37;
+      border-radius: 50%;
+      padding: 1.2rem;
+      background-size: 60%;
+    }
+    .carousel-indicators [data-bs-target] {
+      background-color: #5f4a37;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    /* interactive hover effects */
+    .icon-lg {
+      font-size: 2.2rem;
+      color: #a5673f;
+    }
+    .testimonial-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      box-shadow: 0 15px 30px -10px #bba69050;
+    }
+    /* sliding gallery (thumbnails) */
+    .slide-thumb-grid {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding: 1rem 0.5rem 1.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: #b9a187 #f0e1d2;
+    }
+    .slide-thumb-grid img {
+      width: 160px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 30px;
+      box-shadow: 0 8px 16px #bba69070;
+      transition: 0.2s;
+      border: 3px solid transparent;
+    }
+    .slide-thumb-grid img:hover {
+      transform: scale(1.05) rotate(0.5deg);
+      border-color: #b47c5e;
+      cursor: pointer;
+    }
+    .slide-thumb-grid::-webkit-scrollbar {
+      height: 8px;
+    }
+    .slide-thumb-grid::-webkit-scrollbar-thumb {
+      background: #c7ad93;
+      border-radius: 20px;
+    }
+    footer a { color: #eadbcb; text-decoration: none; }
+    footer a:hover { color: #fcd5a5; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- ======= MODERN NAVBAR ======= -->
+<nav class="navbar navbar-expand-lg bg-cream py-3 sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3" href="#">
+      <i class="bi bi-cup-hot-fill me-2" style="color:#a5673f;"></i>brew<span class="accent-italic">lab</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+        <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#hero">Home</a></li>
+        <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#story">Our story</a></li>
+        <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#testimonials">Love</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <a href="#" class="btn btn-coffee py-2 px-4" data-bs-toggle="modal" data-bs-target="#orderModal">
+            <i class="bi bi-scooter"></i> order
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ======= HERO CAROUSEL (SLIDING IMAGES) ======= -->
+<section id="hero" class="mb-5">
+  <div id="coffeeCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#coffeeCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#coffeeCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#coffeeCarousel" data-bs-slide-to="2"></button>
+      <button type="button" data-bs-target="#coffeeCarousel" data-bs-slide-to="3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="coffee-shop-i.webp" class="d-block w-100" alt="latte art">
+        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-30 rounded-4 p-4">
+          <h2 class="display-5 fw-bold">Crafted for curious minds</h2>
+          <p class="fs-5">single origin · analogue vibes</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="coffee-shop.jpg" class="d-block w-100" alt="coffee beans">
+        <div class="carousel-caption d-none d-md-block">
+          <h3 class="display-6">Ethiopia · Colombia · decaf</h3>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="coffee.jpeg" class="d-block w-100" alt="brew methods">
+        <div class="carousel-caption d-none d-md-block">
+          <h3>Pour over · French press · Cold brew</h3>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="cafe-.png" class="d-block w-100" alt="coffee shop interior">
+        <div class="carousel-caption d-none d-md-block">
+          <h3>plants · light · wood</h3>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#coffeeCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#coffeeCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<!-- ======= STORY + STATS ======= -->
+<section id="story" class="container py-5">
+  <div class="row align-items-center g-5">
+    <div class="col-lg-5">
+      <span class="badge bg-espresso px-3 py-2 mb-3">since 2025</span>
+      <h2 class="display-5 fw-semibold">Third wave,<br>first <span class="accent-italic">friendship</span></h2>
+      <div class="my-4" style="width: 80px; height: 4px; background: #b47c5e;"></div>
+      <p class="lead fs-6 text-secondary">We're a tiny roastery and cafe obsessed with transparency, flavour, and community. Every bean is sourced directly from small farms.</p>
+      <div class="row mt-5 g-4">
+        <div class="col-4">
+          <h3 class="fw-bold text-espresso">8+</h3>
+          <span>origins</span>
+        </div>
+        <div class="col-4">
+          <h3 class="fw-bold text-espresso">6</h3>
+          <span>brew methods</span>
+        </div>
+        <div class="col-4">
+          <h3 class="fw-bold text-espresso">100%</h3>
+          <span>Arabica</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <img src="https://images.pexels.com/photos/585753/pexels-photo-585753.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="img-fluid rounded-5 shadow-lg" alt="barista pouring">
+    </div>
+  </div>
+</section>
+
+<!-- ======= MENU SECTION (cards) ======= -->
+<section id="menu" class="container py-5">
+  <div class="text-center mb-5">
+    <h2 class="display-5 fw-semibold">seasonal <span class="accent-italic">menu</span></h2>
+    <p class="text-secondary">handcrafted with current harvests</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card p-4 h-100">
+        <i class="bi bi-cup icon-lg"></i>
+        <h4 class="mt-3">espresso</h4>
+        <p class="text-secondary">single origin espresso · doppio · cortado · flat white</p>
+        <p class="fw-bold">$3.2 – 5.6</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-4 h-100">
+        <i class="bi bi-droplet icon-lg"></i>
+        <h4 class="mt-3">filter</h4>
+        <p class="text-secondary">pour over (v60), kalita wave, clever dripper · daily rotation</p>
+        <p class="fw-bold">$4.8 – 7.0</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-4 h-100">
+        <i class="bi bi-snow2 icon-lg"></i>
+        <h4 class="mt-3">cold brew</h4>
+        <p class="text-secondary">nitro cold brew · tonic espresso · oat milk latte</p>
+        <p class="fw-bold">$5.2 – 7.5</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-4 h-100">
+        <i class="bi bi-egg-fried icon-lg"></i>
+        <h4 class="mt-3">pastries & light bites</h4>
+        <p class="text-secondary">croissant · almond cake · banana bread (vegan option)</p>
+        <p class="fw-bold">$3.5 – 6.5</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-4 h-100">
+        <i class="bi bi-shop icon-lg"></i>
+        <h4 class="mt-3">beans to go</h4>
+        <p class="text-secondary">250g bags · washed & natural · ask our staff</p>
+        <p class="fw-bold">$13 – 19</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SLIDING GALLERY (thumb strip + interactive) ======= -->
+<section id="gallery" class="container py-5">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <h2 class="fw-semibold">⌕ <span class="accent-italic">atmos</span></h2>
+    <p class="text-secondary"><i class="bi bi-arrow-left me-1"></i> swipe → <i class="bi bi-arrow-right ms-1"></i></p>
+  </div>
+  <!-- sliding thumbnail strip (interactive) -->
+  <div class="slide-thumb-grid">
+    <img src="https://images.pexels.com/photos/3741479/pexels-photo-3741479.jpeg?auto=compress&cs=tinysrgb&w=600" alt="cafe interior 1" class="img-slide">
+    <img src="https://images.pexels.com/photos/3728833/pexels-photo-3728833.jpeg?auto=compress&cs=tinysrgb&w=600" alt="coffee machine">
+    <img src="https://images.pexels.com/photos/4066280/pexels-photo-4066280.jpeg?auto=compress&cs=tinysrgb&w=600" alt="latte and book">
+    <img src="https://images.pexels.com/photos/3020935/pexels-photo-3020935.jpeg?auto=compress&cs=tinysrgb&w=600" alt="bakery display">
+    <img src="https://images.pexels.com/photos/434213/pexels-photo-434213.jpeg?auto=compress&cs=tinysrgb&w=600" alt="coffee and croissant">
+    <img src="https://images.pexels.com/photos/4426270/pexels-photo-4426270.jpeg?auto=compress&cs=tinysrgb&w=600" alt="roasting">
+    <img src="https://images.pexels.com/photos/4825701/pexels-photo-4825701.jpeg?auto=compress&cs=tinysrgb&w=600" alt="coffee bag">
+    <img src="https://images.pexels.com/photos/414630/pexels-photo-414630.jpeg?auto=compress&cs=tinysrgb&w=600" alt="two cups">
+  </div>
+  <p class="mt-4 small text-secondary text-center">click any image — it's our vibe → (demo interaction)</p>
+</section>
+
+<!-- ======= TESTIMONIALS (interactive carousel text) ======= -->
+<section id="testimonials" class="bg-cream py-5">
+  <div class="container">
+    <h2 class="text-center fw-semibold mb-5">sippers <span class="accent-italic">love us</span></h2>
+    <div id="testiCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="testimonial-card mx-auto" style="max-width:700px;">
+            <i class="bi bi-chat-quote fs-1 text-secondary opacity-50"></i>
+            <p class="fs-5">"Best cortado I've had outside Melbourne. The sliding gallery gives me wanderlust."</p>
+            <div class="d-flex align-items-center mt-3">
+              <i class="bi bi-person-circle fs-3 me-3"></i>
+              <div><strong>— Maya Chen</strong> · designer</div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testimonial-card mx-auto" style="max-width:700px;">
+            <i class="bi bi-chat-quote fs-1 text-secondary opacity-50"></i>
+            <p class="fs-5">"The atmosphere is pure magic. rotating single origins, friendly baristas."</p>
+            <div class="d-flex align-items-center mt-3">
+              <i class="bi bi-person-circle fs-3 me-3"></i>
+              <div><strong>— Jordan Watts</strong> · photographer</div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testimonial-card mx-auto" style="max-width:700px;">
+            <i class="bi bi-chat-quote fs-1 text-secondary opacity-50"></i>
+            <p class="fs-5">"Finally a spot that understands light roast. Their sliding images made me discover filter."</p>
+            <div class="d-flex align-items-center mt-3">
+              <i class="bi bi-person-circle fs-3 me-3"></i>
+              <div><strong>— Samira L.</strong> · coffee geek</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- controls small -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#testiCarousel" data-bs-slide="prev" style="filter:invert(1); width:5%;">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testiCarousel" data-bs-slide="next" style="filter:invert(1); width:5%;">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= NEWSLETTER / RESERVATION (call to action) ======= -->
+<section class="container my-5 p-5 bg-espresso rounded-5 text-white">
+  <div class="row align-items-center">
+    <div class="col-md-8">
+      <h3 class="fw-semibold">subscribe for bean updates</h3>
+      <p class="opacity-75">(and receive 10% off your first bag)</p>
+    </div>
+    <div class="col-md-4">
+      <div class="input-group">
+        <input type="email" class="form-control form-control-lg rounded-start-pill" placeholder="email">
+        <button class="btn btn-light rounded-end-pill px-4" type="button">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer class="bg-espresso pt-5 pb-4 text-white-50">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-3">
+        <i class="bi bi-cup-hot-fill fs-3" style="color:#e7c7a8;"></i>
+        <p class="mt-2">brewlab · 221b Baker St<br>open 8am–6pm daily</p>
+      </div>
+      <div class="col-md-2">
+        <h6 class="text-white">social</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white-50">instagram</a></li>
+          <li><a href="#" class="text-white-50">tiktok</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2">
+        <h6 class="text-white">brew</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white-50">wholesale</a></li>
+          <li><a href="#" class="text-white-50">careers</a></li>
+        </ul>
+      </div>
+      <div class="col-md-5 text-md-end">
+        <p class="small">© 2025 brewlab – modern coffee, sliding moments.</p>
+        <p class="small">icons by Bootstrap · photos from Pexels (demo use)</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ======= MODAL (order/demo) ======= -->
+<div class="modal fade" id="orderModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-semibold"><i class="bi bi-scooter me-2"></i>order ahead</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-secondary">☕️ sliding images inspired you? pick up in 10 min.</p>
+        <div class="mb-3">
+          <label class="form-label">your brew</label>
+          <select class="form-select">
+            <option>flat white (oat · almond · whole)</option>
+            <option>pourover (v60 - ethiopia)</option>
+            <option>cold brew + vanilla</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">name</label>
+          <input class="form-control" placeholder="how we call you">
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-coffee" data-bs-dismiss="modal">send order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<!-- tiny extra interactivity for sliding thumb gallery: click alert demo -->
+<script>
+  (function() {
+    // subtle interactive: clicking any sliding gallery image shows a mini message (professional demo)
+    const thumbImages = document.querySelectorAll('.slide-thumb-grid img');
+    thumbImages.forEach(img => {
+      img.addEventListener('click', (e) => {
+        // small modern toast-like feel (vanilla js)
+        const toast = document.createElement('div');
+        toast.innerText = '✨ ' + (e.target.alt || 'vibe') + ' — sliding gallery';
+        toast.style.position = 'fixed';
+        toast.style.bottom = '20px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = '#3a2c24';
+        toast.style.color = '#f0e3d8';
+        toast.style.padding = '0.75rem 2rem';
+        toast.style.borderRadius = '60px';
+        toast.style.zIndex = '9999';
+        toast.style.fontWeight = '500';
+        toast.style.boxShadow = '0 20px 30px -10px #2f241d';
+        toast.style.backdropFilter = 'blur(4px)';
+        toast.style.border = '1px solid #c7ad93';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 1600);
+      });
+    });
+  })();
+</script>
+<!-- ensure carousel works with multiple instances, no conflict -->
+</body>
+</html>
